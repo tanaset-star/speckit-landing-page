@@ -18,6 +18,7 @@ import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "../ui/button";
 import { ChevronRightIcon } from "lucide-react";
 import { useIsScrollTop } from "@/hooks/use-scroll-top";
+import Logo from "../brand/logo";
 
 type AvatarConfig = {
   src?: string;
@@ -122,7 +123,7 @@ export function NavigationMenuDemo() {
   const isAtTop = useIsScrollTop();
   return (
     <div
-      className={`px-6 transition-all duration-300 fixed left-0 top-0 w-full z-100 bg-background/50 ${
+      className={`px-6 transition-all duration-300 fixed left-0 top-0 w-full bg-background/50 ${
         isAtTop
           ? " py-4 "
           : "py-3 border-b-[0.5px] border-muted backdrop-blur-lg"
@@ -130,9 +131,7 @@ export function NavigationMenuDemo() {
     >
       <div className="flex items-center gap-6 max-w-7xl mx-auto justify-between">
         <div className="flex items-center gap-6">
-          <Button variant="glow" className="text-base font-medium">
-            Speckit
-          </Button>
+          <Logo />
           <NavigationMenu viewport={isMobile}>
             <NavigationMenuList className="flex-wrap">
               {navigationConfig.menus.map((menu) => {
@@ -175,7 +174,7 @@ export function NavigationMenuDemo() {
                           : undefined
                       }
                     >
-                      <NavigationMenuTrigger className="text-base font-medium hover:bg-transparent focus:bg-transparent bg-transparent data-[state=open]:bg-transparent data-[state=open]:hover:bg-transparent">
+                      <NavigationMenuTrigger className="text-base font-medium hover:bg-transparent focus:bg-transparent bg-transparent data-[state=open]:bg-transparent data-[state=open]:hover:bg-transparent data-[state=open]:focus:bg-transparent">
                         {menu.label}
                       </NavigationMenuTrigger>
                       <NavigationMenuContent>
